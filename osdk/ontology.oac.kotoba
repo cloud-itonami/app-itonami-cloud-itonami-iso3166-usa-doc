@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-usa-doc
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.iso3166usadocexportcontrol.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-usa-doc")
+  (:iri-base "https://itonami.cloud/ns/iso3166-usa-doc-export-control#")
+
+  (class :iso3166-usa-doc-export-control/RegulatoryAnchor
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-usa-doc-export-control/DomainGovernedArtifact])
+    (:primary-key :iso3166-usa-doc-export-control/anchorId)
+    (:required [:iso3166-usa-doc-export-control/anchorId :iso3166-usa-doc-export-control/cfrTitle :iso3166-usa-doc-export-control/chapter :iso3166-usa-doc-export-control/subchapter :iso3166-usa-doc-export-control/sectionLabel :iso3166-usa-doc-export-control/byteExactQuote :iso3166-usa-doc-export-control/verifiedAt :iso3166-usa-doc-export-control/verificationId])
+    (:invariant "isAbsence == false => byteExactQuote != '' && cfrTitle in ['15', '22', '48']")
+    (:meaning "Enforces that every RegulatoryAnchor with isAbsence=false must have a non-empty byteExactQuote and a cfrTitle in {15, 22, 48}."))
+
+  (class :iso3166-usa-doc-export-control/ExportClassification
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-usa-doc-export-control/DomainGovernedArtifact])
+    (:primary-key :iso3166-usa-doc-export-control/classificationId)
+    (:required [:iso3166-usa-doc-export-control/classificationId :iso3166-usa-doc-export-control/eccnCode :iso3166-usa-doc-export-control/commodityDescription :iso3166-usa-doc-export-control/classificationDate :iso3166-usa-doc-export-control/requiresLicense :iso3166-usa-doc-export-control/licenseExceptionCode :iso3166-usa-doc-export-control/anchorId :iso3166-usa-doc-export-control/serviceId])
+    (:invariant "requiresLicense == true => licenseExceptionCode != '' || escalatedToCounsel == true")
+    (:meaning "Ensures that classifications requiring a license always have a licenseExceptionCode or are flagged for actor escalation."))
+
+  (class :iso3166-usa-doc-export-control/LicenseScreening
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-usa-doc-export-control/DomainGovernedArtifact])
+    (:primary-key :iso3166-usa-doc-export-control/screeningId)
+    (:required [:iso3166-usa-doc-export-control/screeningId :iso3166-usa-doc-export-control/screeningDate :iso3166-usa-doc-export-control/destinationCountry :iso3166-usa-doc-export-control/screeningResult :iso3166-usa-doc-export-control/reviewerRole :iso3166-usa-doc-export-control/escalatedToCounsel :iso3166-usa-doc-export-control/classificationId])
+    (:invariant "passedCount + failedCount == totalAnchors")
+    (:meaning "Guarantees that a CitationVerification run accounts for all anchors checked."))
+
+  (class :iso3166-usa-doc-export-control/ComplianceService
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-usa-doc-export-control/DomainGovernedArtifact])
+    (:primary-key :iso3166-usa-doc-export-control/serviceId)
+    (:required [:iso3166-usa-doc-export-control/serviceId :iso3166-usa-doc-export-control/serviceName :iso3166-usa-doc-export-control/operatorId :iso3166-usa-doc-export-control/iso3166Leaf :iso3166-usa-doc-export-control/licenseType :iso3166-usa-doc-export-control/maturityLevel])
+    (:invariant "maturityLevel in ['blueprint', 'alpha', 'beta', 'production']")
+    (:meaning "Restricts maturityLevel to valid blueprint lifecycle states."))
+
+  (class :iso3166-usa-doc-export-control/GovernanceArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-usa-doc-export-control/DomainGovernedArtifact])
+    (:primary-key :iso3166-usa-doc-export-control/artifactId)
+    (:required [:iso3166-usa-doc-export-control/artifactId :iso3166-usa-doc-export-control/artifactType :iso3166-usa-doc-export-control/filePath :iso3166-usa-doc-export-control/lastModified :iso3166-usa-doc-export-control/isPublic :iso3166-usa-doc-export-control/serviceId])
+    (:invariant "isPublic == true => filePath != '' && filePath startsWith ['docs/', 'GOVERNANCE', 'CODE_OF_CONDUCT', 'SECURITY', 'LICENSE']")
+    (:meaning "Ensures that public governance artifacts have a valid filePath within the repository."))
+
+  (class :iso3166-usa-doc-export-control/CitationVerification
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-usa-doc-export-control/DomainGovernedArtifact])
+    (:primary-key :iso3166-usa-doc-export-control/verificationId)
+    (:required [:iso3166-usa-doc-export-control/verificationId :iso3166-usa-doc-export-control/verifiedAt :iso3166-usa-doc-export-control/totalAnchors :iso3166-usa-doc-export-control/passedCount :iso3166-usa-doc-export-control/failedCount :iso3166-usa-doc-export-control/toolScript])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Verification run or check against the official eCFR versioner API for regulatory anchors."))
+
+  (relation :iso3166-usa-doc-export-control/anchorBelongsToClassification
+    (:from :iso3166-usa-doc-export-control/RegulatoryAnchor)
+    (:to :iso3166-usa-doc-export-control/ExportClassification)
+    (:foreign-key :iso3166-usa-doc-export-control/anchorId))
+
+  (relation :iso3166-usa-doc-export-control/classificationTriggersScreening
+    (:from :iso3166-usa-doc-export-control/ExportClassification)
+    (:to :iso3166-usa-doc-export-control/LicenseScreening)
+    (:foreign-key :iso3166-usa-doc-export-control/classificationId))
+
+  (relation :iso3166-usa-doc-export-control/serviceGovernsClassification
+    (:from :iso3166-usa-doc-export-control/ComplianceService)
+    (:to :iso3166-usa-doc-export-control/ExportClassification)
+    (:foreign-key :iso3166-usa-doc-export-control/serviceId))
+
+  (relation :iso3166-usa-doc-export-control/serviceMaintainsGovernance
+    (:from :iso3166-usa-doc-export-control/ComplianceService)
+    (:to :iso3166-usa-doc-export-control/GovernanceArtifact)
+    (:foreign-key :iso3166-usa-doc-export-control/serviceId))
+
+  (relation :iso3166-usa-doc-export-control/verificationCoversAnchor
+    (:from :iso3166-usa-doc-export-control/CitationVerification)
+    (:to :iso3166-usa-doc-export-control/RegulatoryAnchor)
+    (:foreign-key :iso3166-usa-doc-export-control/verificationId))
+
+  (action :iso3166-usa-doc-export-control/verify-regulatory-anchor
+    (:target :iso3166-usa-doc-export-control/RegulatoryAnchor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-verify a regulatory anchor against the official eCFR versioner API and update the verifiedAt timestamp."))
+
+  (action :iso3166-usa-doc-export-control/classify-export-item
+    (:target :iso3166-usa-doc-export-control/ExportClassification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a BIS EAR classification record for a commodity or technology."))
+
+  (action :iso3166-usa-doc-export-control/screen-export-license
+    (:target :iso3166-usa-doc-export-control/LicenseScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate or record an export-license screening determination for a transaction."))
+
+  (action :iso3166-usa-doc-export-control/register-compliance-service
+    (:target :iso3166-usa-doc-export-control/ComplianceService)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new independent operator compliance service under the ISO 3166 USA-DOC leaf."))
+
+  (action :iso3166-usa-doc-export-control/run-citation-verification
+    (:target :iso3166-usa-doc-export-control/CitationVerification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute a full citation verification run across all regulatory anchors using the verify_citations tool."))
+
+)
