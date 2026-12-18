@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ExportClassification } from './ExportClassification.js';
-import type { GovernanceArtifact } from './GovernanceArtifact.js';
+import type { Iso3166UsaDocConceptNode } from './Iso3166UsaDocConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ComplianceService {
+export namespace Iso3166UsaDocCrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'iso3166Leaf'
-    | 'licenseType'
-    | 'maturityLevel'
-    | 'operatorId'
-    | 'serviceId'
-    | 'serviceName'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly classificationRecords: ExportClassification.ObjectSet;
-    readonly governanceRecords: GovernanceArtifact.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166UsaDocConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -64,39 +82,33 @@ export namespace ComplianceService {
     /**
      *   property status: active
      *
-     *   display name: 'Iso3166Leaf'
+     *   display name: 'MappingRelation'
      */
-    readonly iso3166Leaf: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenseType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly licenseType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaturityLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly maturityLevel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly operatorId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ServiceId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly serviceId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'ServiceName'
-     */
-    readonly serviceName: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace ComplianceService {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ComplianceService, ComplianceService.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166UsaDocCrosswalkEdge, Iso3166UsaDocCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceService.Props = keyof ComplianceService.Props,
-  > = $Osdk.Instance<ComplianceService, OPTIONS, K>;
+    K extends keyof Iso3166UsaDocCrosswalkEdge.Props = keyof Iso3166UsaDocCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166UsaDocCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceService.Props = keyof ComplianceService.Props,
+    K extends keyof Iso3166UsaDocCrosswalkEdge.Props = keyof Iso3166UsaDocCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ComplianceService extends $ObjectTypeDefinition {
+export interface Iso3166UsaDocCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ComplianceService';
-  primaryKeyApiName: 'serviceId';
+  apiName: 'Iso3166UsaDocCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ComplianceService.ObjectSet;
-    props: ComplianceService.Props;
-    linksType: ComplianceService.Links;
-    strictProps: ComplianceService.StrictProps;
-    requiredProps: 'serviceId';
-    apiName: 'ComplianceService';
-    description: 'An independent operator business offering Commerce/BIS export-control compliance navigation services.';
-    displayName: 'Compliance Service';
+    objectSet: Iso3166UsaDocCrosswalkEdge.ObjectSet;
+    props: Iso3166UsaDocCrosswalkEdge.Props;
+    linksType: Iso3166UsaDocCrosswalkEdge.Links;
+    strictProps: Iso3166UsaDocCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166UsaDocCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-USA-DOC concepts to external registries.';
+    displayName: 'ISO3166-USA-DOC Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,42 @@ export interface ComplianceService extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      classificationRecords: $ObjectMetadata.Link<ExportClassification, true>;
-      governanceRecords: $ObjectMetadata.Link<GovernanceArtifact, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166UsaDocConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'serviceId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,39 +217,33 @@ export interface ComplianceService extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Iso3166Leaf'
+       *   display name: 'MappingRelation'
        */
-      iso3166Leaf: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseType'
+       *   display name: 'OntologyVerificationState'
        */
-      licenseType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaturityLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      maturityLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'TargetConceptCode'
        */
-      operatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceId'
+       *   display name: 'TargetSchemeCode'
        */
-      serviceId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ServiceName'
-       */
-      serviceName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface ComplianceService extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ComplianceService';
+    rid: 'ri.Iso3166UsaDocCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'serviceId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ComplianceService = {
+export const Iso3166UsaDocCrosswalkEdge = {
   type: 'object',
-  apiName: 'ComplianceService',
+  apiName: 'Iso3166UsaDocCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'serviceId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ComplianceService',
+    rid: 'ri.Iso3166UsaDocCrosswalkEdge',
   },
-} satisfies ComplianceService & { internalDoNotUseMetadata: { rid: string } } as ComplianceService;
+} satisfies Iso3166UsaDocCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166UsaDocCrosswalkEdge;

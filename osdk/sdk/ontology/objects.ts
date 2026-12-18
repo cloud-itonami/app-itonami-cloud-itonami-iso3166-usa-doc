@@ -1,6 +1,6 @@
-export { CitationVerification } from './objects/CitationVerification.js';
-export { ComplianceService } from './objects/ComplianceService.js';
-export { ExportClassification } from './objects/ExportClassification.js';
-export { GovernanceArtifact } from './objects/GovernanceArtifact.js';
-export { LicenseScreening } from './objects/LicenseScreening.js';
-export { RegulatoryAnchor } from './objects/RegulatoryAnchor.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Iso3166UsaDocConceptNode } from './objects/Iso3166UsaDocConceptNode.js';
+export { Iso3166UsaDocCrosswalkEdge } from './objects/Iso3166UsaDocCrosswalkEdge.js';
+export { Iso3166UsaDocReceipt } from './objects/Iso3166UsaDocReceipt.js';
+export { Iso3166UsaDocSchemeEntry } from './objects/Iso3166UsaDocSchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
