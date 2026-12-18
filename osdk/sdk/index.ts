@@ -1,22 +1,16 @@
-export {
-  classifyExportItem,
-  registerComplianceService,
-  runCitationVerification,
-  screenExportLicense,
-  verifyRegulatoryAnchor,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CitationVerification,
-  ComplianceService,
-  ExportClassification,
-  GovernanceArtifact,
-  LicenseScreening,
-  RegulatoryAnchor,
+  RepositoryAnchor,
+  Iso3166UsaDocConceptNode,
+  Iso3166UsaDocCrosswalkEdge,
+  Iso3166UsaDocReceipt,
+  Iso3166UsaDocSchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

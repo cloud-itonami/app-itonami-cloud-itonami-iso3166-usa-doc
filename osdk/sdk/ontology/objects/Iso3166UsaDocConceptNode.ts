@@ -1,9 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RegulatoryAnchor } from './RegulatoryAnchor.js';
-import type { LicenseScreening } from './LicenseScreening.js';
-import type { ComplianceService } from './ComplianceService.js';
+import type { Iso3166UsaDocSchemeEntry } from './Iso3166UsaDocSchemeEntry.js';
+import type { Iso3166UsaDocCrosswalkEdge } from './Iso3166UsaDocCrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,66 +16,60 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ExportClassification {
+export namespace Iso3166UsaDocConceptNode {
   export type PropertyKeys =
-    | 'anchorId'
-    | 'classificationDate'
-    | 'classificationId'
-    | 'commodityDescription'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'eccnCode'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'licenseExceptionCode'
-    | 'requiresLicense'
-    | 'serviceId'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly anchorRecords: $SingleLinkAccessor<RegulatoryAnchor>;
-    readonly screeningRecords: LicenseScreening.ObjectSet;
-    readonly serviceRecord: $SingleLinkAccessor<ComplianceService>;
+    readonly crosswalkEdges: Iso3166UsaDocCrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166UsaDocSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnchorId'
+     *   display name: 'CanonicalLabel'
      */
-    readonly anchorId: $PropType['string'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ClassificationDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly classificationDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ClassificationId'
+     *   display name: 'ClassificationCode'
      */
-    readonly classificationId: $PropType['string'];
+    readonly classificationCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CommodityDescription'
+     *   display name: 'ConceptNodeId'
      */
-    readonly commodityDescription: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EccnCode'
-     */
-    readonly eccnCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -98,21 +91,33 @@ export namespace ExportClassification {
     /**
      *   property status: active
      *
-     *   display name: 'LicenseExceptionCode'
+     *   display name: 'HierarchyDepth'
      */
-    readonly licenseExceptionCode: $PropType['string'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresLicense'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly requiresLicense: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ServiceId'
+     *   display name: 'ParentConceptCode'
      */
-    readonly serviceId: $PropType['string'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,35 +133,35 @@ export namespace ExportClassification {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ExportClassification, ExportClassification.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166UsaDocConceptNode, Iso3166UsaDocConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ExportClassification.Props = keyof ExportClassification.Props,
-  > = $Osdk.Instance<ExportClassification, OPTIONS, K>;
+    K extends keyof Iso3166UsaDocConceptNode.Props = keyof Iso3166UsaDocConceptNode.Props,
+  > = $Osdk.Instance<Iso3166UsaDocConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ExportClassification.Props = keyof ExportClassification.Props,
+    K extends keyof Iso3166UsaDocConceptNode.Props = keyof Iso3166UsaDocConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ExportClassification extends $ObjectTypeDefinition {
+export interface Iso3166UsaDocConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ExportClassification';
-  primaryKeyApiName: 'classificationId';
+  apiName: 'Iso3166UsaDocConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ExportClassification.ObjectSet;
-    props: ExportClassification.Props;
-    linksType: ExportClassification.Links;
-    strictProps: ExportClassification.StrictProps;
-    requiredProps: 'classificationId';
-    apiName: 'ExportClassification';
-    description: 'BIS EAR classification record for a commodity or technology under 15 CFR chapter VII subchapter C.';
-    displayName: 'Export Classification';
+    objectSet: Iso3166UsaDocConceptNode.ObjectSet;
+    props: Iso3166UsaDocConceptNode.Props;
+    linksType: Iso3166UsaDocConceptNode.Links;
+    strictProps: Iso3166UsaDocConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Iso3166UsaDocConceptNode';
+    description: 'Deterministic classification node implementing oac.KuniChiikiBunrui.';
+    displayName: 'ISO3166-USA-DOC Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -164,56 +169,49 @@ export interface ExportClassification extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      anchorRecords: $ObjectMetadata.Link<RegulatoryAnchor, false>;
-      screeningRecords: $ObjectMetadata.Link<LicenseScreening, true>;
-      serviceRecord: $ObjectMetadata.Link<ComplianceService, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Iso3166UsaDocCrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166UsaDocSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'classificationId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AnchorId'
+       *   display name: 'CanonicalLabel'
        */
-      anchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ClassificationDate'
+       *   display name: 'CanonicalTargetId'
        */
-      classificationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ClassificationId'
+       *   display name: 'ClassificationCode'
        */
-      classificationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CommodityDescription'
+       *   display name: 'ConceptNodeId'
        */
-      commodityDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EccnCode'
-       */
-      eccnCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -235,21 +233,33 @@ export interface ExportClassification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LicenseExceptionCode'
+       *   display name: 'HierarchyDepth'
        */
-      licenseExceptionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresLicense'
+       *   display name: 'OntologyVerificationState'
        */
-      requiresLicense: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceId'
+       *   display name: 'ParentConceptCode'
        */
-      serviceId: $PropertyDef<'string', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -263,21 +273,21 @@ export interface ExportClassification extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ExportClassification';
+    rid: 'ri.Iso3166UsaDocConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'classificationId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ExportClassification = {
+export const Iso3166UsaDocConceptNode = {
   type: 'object',
-  apiName: 'ExportClassification',
+  apiName: 'Iso3166UsaDocConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'classificationId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ExportClassification',
+    rid: 'ri.Iso3166UsaDocConceptNode',
   },
-} satisfies ExportClassification & { internalDoNotUseMetadata: { rid: string } } as ExportClassification;
+} satisfies Iso3166UsaDocConceptNode & { internalDoNotUseMetadata: { rid: string } } as Iso3166UsaDocConceptNode;

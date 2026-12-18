@@ -8,29 +8,23 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace classifyExportItem {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    anchorId: {
-      displayName: 'AnchorId';
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    classificationDate: {
-      displayName: 'ClassificationDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    classificationId: {
-      displayName: 'ClassificationId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    commodityDescription: {
-      displayName: 'CommodityDescription';
+    codebookDigest: {
+      displayName: 'CodebookDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -40,12 +34,6 @@ export namespace classifyExportItem {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    eccnCode: {
-      displayName: 'EccnCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -65,22 +53,34 @@ export namespace classifyExportItem {
       nullable: false;
       type: 'string';
     };
-    licenseExceptionCode: {
-      displayName: 'LicenseExceptionCode';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    requiresLicense: {
-      displayName: 'RequiresLicense';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    serviceId: {
-      displayName: 'ServiceId';
+    revisionLabel: {
+      displayName: 'RevisionLabel';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -98,20 +98,16 @@ export namespace classifyExportItem {
   };
 
   /**
-   * Create or update a BIS EAR classification record for a commodity or technology.
+   * Confirm ISO3166-USA-DOC scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
-    readonly anchorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
 
-    readonly classificationDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly classificationId: ActionParam.PrimitiveType<'string'>;
-
-    readonly commodityDescription: ActionParam.PrimitiveType<'string'>;
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly eccnCode: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -119,11 +115,15 @@ export namespace classifyExportItem {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly licenseExceptionCode?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly requiresLicense?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly serviceId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +133,70 @@ export namespace classifyExportItem {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create or update a BIS EAR classification record for a commodity or technology.
+     * Confirm ISO3166-USA-DOC scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: classifyExportItem.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<classifyExportItem.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Create or update a BIS EAR classification record for a commodity or technology.
+ * Confirm ISO3166-USA-DOC scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [anchorId]
- * @param {ActionParam.PrimitiveType<"timestamp">} classificationDate
- * @param {ActionParam.PrimitiveType<"string">} classificationId
- * @param {ActionParam.PrimitiveType<"string">} commodityDescription
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} eccnCode
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [licenseExceptionCode]
- * @param {ActionParam.PrimitiveType<"boolean">} [requiresLicense]
- * @param {ActionParam.PrimitiveType<"string">} [serviceId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface classifyExportItem extends ActionDefinition<classifyExportItem.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'classifyExportItem';
-    description: 'Create or update a BIS EAR classification record for a commodity or technology.';
-    displayName: 'Classify Export Item';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISO3166-USA-DOC scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      ExportClassification: {
+      Iso3166UsaDocSchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: classifyExportItem.ParamsDefinition;
-    rid: 'ri.action.classify-export-item';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'classify-export-item';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: classifyExportItem.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'classifyExportItem';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'classify-export-item';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const classifyExportItem: classifyExportItem = {
-  apiName: 'classifyExportItem',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'classify-export-item',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };
